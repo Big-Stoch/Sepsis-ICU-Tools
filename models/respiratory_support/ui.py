@@ -151,7 +151,7 @@ def _render_information(bundle: dict) -> None:
             "with MIMIC-IV and external evaluation with eICU-CRD. It reports external MacroAUC "
             "of 0.883 and reports weaker discrimination for noninvasive ventilation (ROC-AUC "
             "0.769) than for invasive ventilation and no-support states. These are the paper's "
-            "original study results; they do not measure this reconstructed app artifact. The "
+            "original study results; this app has not independently revalidated its manual-entry pipeline. The "
             "paper calls for prospective evaluation before clinical use."
         )
 

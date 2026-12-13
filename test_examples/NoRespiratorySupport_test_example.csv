@@ -1,0 +1,11 @@
+ICU day,respiratory_rate_spontaneous_mean,respiratory_rate_spontaneous_min,respiratory_rate_spontaneous_max,plateau_pressure_min,plateau_pressure_mean,plateau_pressure_max,tidal_volume_set_min,tidal_volume_set_mean,tidal_volume_set_max,fio2_min,fio2_max,minute_volume_max,respiratory_rate_total_max,respiratory_rate_total_min,spo2_min,pCO2_max,respiratory_rate_set_min,respiratory_rate_set_max,Trach
+4,9,15,21,18,18,18,450,450,450,60,60,10.5,24,24,93,41,24,24,0
+5,9,15,21,14,16,19,450,450,450,60,100,10.3,22,18,93,40,18,22,0
+6,9,15,21,18,19,20,450,450,450,50,60,10,22,22,88,43,22,22,0
+7,6.58333,15,13,21,21,21,450,450,450,50,60,12.5,26,8,91,37,22,22,0
+8,13,15,21,17,18.3333,21,500,500,500,50,100,13,21,14,92,33,16,16,0
+9,0,0,0,0,0,0,50,50,50,21,21,1,4,4,92,29,0,4,0
+10,0,0,0,0,0,0,50,50,50,21,21,1,4,4,91,34,0,4,0
+11,0,0,30,0,0,0,50,50,50,40,70,8.8,4,4,92,33,0,4,0
+12,0,0,0,0,0,0,50,50,50,95,95,1,4,4,94,34,0,4,0
+13,0,0,0,0,0,0,50,50,50,95,95,1,4,4,90,33,0,4,0

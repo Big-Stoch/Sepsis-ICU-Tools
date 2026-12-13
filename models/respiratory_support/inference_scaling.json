@@ -1,0 +1,209 @@
+{
+  "feature_names": [
+    "respiratory_rate_spontaneous_mean_roll7_slope",
+    "plateau_pressure_min_roll3_std",
+    "tidal_volume_set_min",
+    "fio2_max",
+    "plateau_pressure_mean",
+    "respiratory_rate_spontaneous_min_roll3_std",
+    "Trach",
+    "respiratory_rate_spontaneous_min_roll4_std",
+    "minute_volume_max",
+    "respiratory_rate_total_max_diff1",
+    "tidal_volume_set_min_roll4_slope",
+    "spo2_min_roll3_mean",
+    "spo2_min_roll4_mean",
+    "respiratory_rate_total_min_diff1",
+    "respiratory_rate_spontaneous_mean_roll2_std",
+    "plateau_pressure_min_diff1",
+    "tidal_volume_set_max_roll7_slope",
+    "fio2_min_diff1",
+    "pCO2_max_roll7_std",
+    "respiratory_rate_set_min_roll7_slope",
+    "tidal_volume_set_mean_ema3",
+    "tidal_volume_set_max_roll4_slope",
+    "tidal_volume_set_mean_roll4_slope",
+    "tidal_volume_set_mean_roll7_slope",
+    "respiratory_rate_spontaneous_max",
+    "plateau_pressure_max",
+    "respiratory_rate_spontaneous_max_roll2_std",
+    "tidal_volume_set_min_roll7_std",
+    "respiratory_rate_spontaneous_min_diff1",
+    "respiratory_rate_set_max"
+  ],
+  "params": {
+    "respiratory_rate_spontaneous_mean_roll7_slope": {
+      "mean": 0.3924583536546912,
+      "scale": 1.6449196000744546,
+      "median": 0.0
+    },
+    "plateau_pressure_min_roll3_std": {
+      "mean": 3.2403303838897624,
+      "scale": 3.663681649961252,
+      "median": 1.6996732
+    },
+    "tidal_volume_set_min": {
+      "mean": 305.4710047007477,
+      "scale": 190.51512185365317,
+      "median": 400.0
+    },
+    "fio2_max": {
+      "mean": 48.0681552557344,
+      "scale": 24.113894668570502,
+      "median": 40.0
+    },
+    "plateau_pressure_mean": {
+      "mean": 14.389927628038446,
+      "scale": 10.89079230294651,
+      "median": 19.4
+    },
+    "respiratory_rate_spontaneous_min_roll3_std": {
+      "mean": 2.3747111228938547,
+      "scale": 3.213822329174336,
+      "median": 0.0
+    },
+    "Trach": {
+      "mean": 0.0051000696041988355,
+      "scale": 0.0712324299815594,
+      "median": 0.0
+    },
+    "respiratory_rate_spontaneous_min_roll4_std": {
+      "mean": 3.417074856404532,
+      "scale": 3.3411119632992916,
+      "median": 2.6925824
+    },
+    "minute_volume_max": {
+      "mean": 8.328461078170237,
+      "scale": 5.577486220968693,
+      "median": 9.5
+    },
+    "respiratory_rate_total_max_diff1": {
+      "mean": -0.6514180557457737,
+      "scale": 9.461518210396147,
+      "median": 0.0
+    },
+    "tidal_volume_set_min_roll4_slope": {
+      "mean": 9.365869580713039,
+      "scale": 79.1096088070706,
+      "median": 0.0
+    },
+    "spo2_min_roll3_mean": {
+      "mean": 91.88823635992586,
+      "scale": 4.007915108757543,
+      "median": 92.333336
+    },
+    "spo2_min_roll4_mean": {
+      "mean": 91.81114291737035,
+      "scale": 3.7432001792367724,
+      "median": 92.25
+    },
+    "respiratory_rate_total_min_diff1": {
+      "mean": -0.5119001122220523,
+      "scale": 6.613584372301647,
+      "median": 0.0
+    },
+    "respiratory_rate_spontaneous_mean_roll2_std": {
+      "mean": 2.4249085686590175,
+      "scale": 3.051131616434146,
+      "median": 1.1666667
+    },
+    "plateau_pressure_min_diff1": {
+      "mean": -0.7544517081659224,
+      "scale": 7.820421547265468,
+      "median": 0.0
+    },
+    "tidal_volume_set_max_roll7_slope": {
+      "mean": 4.13686096161669,
+      "scale": 42.49245874633463,
+      "median": 0.0
+    },
+    "fio2_min_diff1": {
+      "mean": -0.6757590484526325,
+      "scale": 11.605589407087656,
+      "median": 0.0
+    },
+    "pCO2_max_roll7_std": {
+      "mean": 6.04817134038683,
+      "scale": 3.7557931834966194,
+      "median": 5.146824
+    },
+    "respiratory_rate_set_min_roll7_slope": {
+      "mean": 0.2847766777589986,
+      "scale": 2.143585274731562,
+      "median": 0.0
+    },
+    "tidal_volume_set_mean_ema3": {
+      "mean": 305.0895826639128,
+      "scale": 153.41219271316476,
+      "median": 355.9896
+    },
+    "tidal_volume_set_max_roll4_slope": {
+      "mean": 8.307643405222157,
+      "scale": 80.72163156008392,
+      "median": 0.0
+    },
+    "tidal_volume_set_mean_roll4_slope": {
+      "mean": 8.764379106335808,
+      "scale": 79.60657538918552,
+      "median": 0.0
+    },
+    "tidal_volume_set_mean_roll7_slope": {
+      "mean": 4.419695296331126,
+      "scale": 41.89234739237136,
+      "median": 0.0
+    },
+    "respiratory_rate_spontaneous_max": {
+      "mean": 14.659763622918673,
+      "scale": 11.996692432358632,
+      "median": 20.0
+    },
+    "plateau_pressure_max": {
+      "mean": 15.44665907957346,
+      "scale": 11.716593616486868,
+      "median": 21.0
+    },
+    "respiratory_rate_spontaneous_max_roll2_std": {
+      "mean": 3.9437060413249267,
+      "scale": 4.821785397253924,
+      "median": 1.5
+    },
+    "tidal_volume_set_min_roll7_std": {
+      "mean": 121.01315905806996,
+      "scale": 78.78005590971267,
+      "median": 147.97958
+    },
+    "respiratory_rate_spontaneous_min_diff1": {
+      "mean": -0.5433892241700015,
+      "scale": 6.519263788391366,
+      "median": 0.0
+    },
+    "respiratory_rate_set_max": {
+      "mean": 15.103855906475873,
+      "scale": 9.000444015365252,
+      "median": 16.0
+    }
+  },
+  "source": "Matched raw selected training features to the saved scaled training matrix; affine fit R? > 0.999999999999 for all nonmissing selected values.",
+  "daily_medians": {
+    "respiratory_rate_spontaneous_mean": 2.0,
+    "respiratory_rate_spontaneous_min": 15.0,
+    "respiratory_rate_spontaneous_max": 13.0,
+    "plateau_pressure_min": 14.0,
+    "plateau_pressure_mean": 15.4,
+    "plateau_pressure_max": 16.0,
+    "tidal_volume_set_min": 350.0,
+    "tidal_volume_set_mean": 350.0,
+    "tidal_volume_set_max": 350.0,
+    "fio2_min": 40.0,
+    "fio2_max": 40.0,
+    "minute_volume_max": 8.1,
+    "respiratory_rate_total_max": 18.0,
+    "respiratory_rate_total_min": 12.0,
+    "spo2_min": 93.0,
+    "pCO2_max": 44.0,
+    "respiratory_rate_set_min": 14.0,
+    "respiratory_rate_set_max": 14.0,
+    "Trach": 0.0
+  },
+  "artifact_note": "Original saved best_any_model XGBoost joblib bundle. Its 30 selected features are standardized; selected-feature scaling is included. Missing derived features use training medians as a practical fallback, which may differ from the original 3064-feature KNN imputation."
+}

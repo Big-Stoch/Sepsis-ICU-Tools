@@ -24,9 +24,9 @@ CLASS_DISPLAY = {
 # Daily summaries expected by the model. This matches the source study's selected
 # feature bases; all trend and rolling features are built below from these values.
 DAILY_INPUTS = [
-    {"key": "respiratory_rate_spontaneous_mean", "label": "Spontaneous respiratory rate (mean)", "help": "Breaths/min", "min": 0, "max": 100, "step": 1, "format": "%.0f"},
-    {"key": "respiratory_rate_spontaneous_min", "label": "Spontaneous respiratory rate (minimum)", "help": "Breaths/min", "min": 0, "max": 100, "step": 1, "format": "%.0f"},
-    {"key": "respiratory_rate_spontaneous_max", "label": "Spontaneous respiratory rate (maximum)", "help": "Breaths/min", "min": 0, "max": 100, "step": 1, "format": "%.0f"},
+    {"key": "respiratory_rate_spontaneous_mean", "label": "Spontaneous respiratory rate (mean)", "help": "Breaths/min", "min": 0, "max": 100},
+    {"key": "respiratory_rate_spontaneous_min", "label": "Spontaneous respiratory rate (minimum)", "help": "Breaths/min", "min": 0, "max": 100},
+    {"key": "respiratory_rate_spontaneous_max", "label": "Spontaneous respiratory rate (maximum)", "help": "Breaths/min", "min": 0, "max": 100},
     {"key": "plateau_pressure_min", "label": "Plateau pressure (minimum)", "help": "cm H₂O", "min": 0, "max": 100},
     {"key": "plateau_pressure_mean", "label": "Plateau pressure (mean)", "help": "cm H₂O", "min": 0, "max": 100},
     {"key": "plateau_pressure_max", "label": "Plateau pressure (maximum)", "help": "cm H₂O", "min": 0, "max": 100},
@@ -36,12 +36,12 @@ DAILY_INPUTS = [
     {"key": "fio2_min", "label": "FiO₂ (minimum)", "help": "Percent, 21–100 (enter 40 for 40%)", "min": 21, "max": 100},
     {"key": "fio2_max", "label": "FiO₂ (maximum)", "help": "Percent, 21–100 (enter 40 for 40%)", "min": 21, "max": 100},
     {"key": "minute_volume_max", "label": "Minute ventilation (maximum)", "help": "L/min", "min": 0, "max": 100},
-    {"key": "respiratory_rate_total_max", "label": "Total respiratory rate (maximum)", "help": "Breaths/min", "min": 0, "max": 100, "step": 1, "format": "%.0f"},
-    {"key": "respiratory_rate_total_min", "label": "Total respiratory rate (minimum)", "help": "Breaths/min", "min": 0, "max": 100, "step": 1, "format": "%.0f"},
+    {"key": "respiratory_rate_total_max", "label": "Total respiratory rate (maximum)", "help": "Breaths/min", "min": 0, "max": 100},
+    {"key": "respiratory_rate_total_min", "label": "Total respiratory rate (minimum)", "help": "Breaths/min", "min": 0, "max": 100},
     {"key": "spo2_min", "label": "SpO₂ (minimum)", "help": "Percent, 0–100", "min": 0, "max": 100},
     {"key": "pCO2_max", "label": "PaCO₂ (maximum)", "help": "mmHg", "min": 0, "max": 200},
-    {"key": "respiratory_rate_set_min", "label": "Set respiratory rate (minimum)", "help": "Breaths/min", "min": 0, "max": 100, "step": 1, "format": "%.0f"},
-    {"key": "respiratory_rate_set_max", "label": "Set respiratory rate (maximum)", "help": "Breaths/min", "min": 0, "max": 100, "step": 1, "format": "%.0f"},
+    {"key": "respiratory_rate_set_min", "label": "Set respiratory rate (minimum)", "help": "Breaths/min", "min": 0, "max": 100},
+    {"key": "respiratory_rate_set_max", "label": "Set respiratory rate (maximum)", "help": "Breaths/min", "min": 0, "max": 100},
     {"key": "Trach", "label": "Tracheostomy present", "help": "0 = no, 1 = yes", "min": 0, "max": 1, "step": 1, "format": "%.0f"},
 ]
 

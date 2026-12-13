@@ -45,7 +45,7 @@ def render(bundle: dict) -> None:
             help=item["help"],
             min_value=item.get("min"),
             max_value=item.get("max"),
-            step=item.get("step", 0.1),
+            step=item.get("step", 0.01),
             format=item.get("format", "%.2f"),
         )
 

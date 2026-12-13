@@ -35,8 +35,7 @@ def render(bundle: dict) -> None:
     # column may be inferred as an integer column by the browser editor.
     initial_data = pd.DataFrame({"ICU day": pd.Series(range(1, 15), dtype="int64")})
     for item in DAILY_INPUTS:
-        dtype = "int64" if item["key"] == "Trach" else "float64"
-        initial_data[item["key"]] = pd.Series([np.nan] * 14, dtype=dtype)
+        initial_data[item["key"]] = pd.Series([np.nan] * 14, dtype="float64")
     column_config = {
         "ICU day": st.column_config.NumberColumn(
             "ICU day", min_value=1, max_value=60, step=1, required=True

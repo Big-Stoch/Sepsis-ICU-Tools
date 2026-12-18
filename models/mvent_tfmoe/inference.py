@@ -13,7 +13,15 @@ def digest(file):
     return h.hexdigest()
 def read(file):return json.loads(file.read_text(encoding='utf8'))
 def check(file,sha):
-    if digest(file)!=sha:raise ValueError('SHA-256 mismatch: '+file.name)
+    if digest(file)==sha:return
+    # Git may normalize CRLF to LF when a sealed source tree is committed from
+    # Windows and checked out on Linux. Accept that reversible line-ending-only
+    # change while continuing to reject any other content modification.
+    raw=file.read_bytes()
+    lf=raw.replace(b'\r\n',b'\n')
+    crlf=lf.replace(b'\n',b'\r\n')
+    if hashlib.sha256(lf).hexdigest()!=sha and hashlib.sha256(crlf).hexdigest()!=sha:
+        raise ValueError('SHA-256 mismatch: '+file.name)
 check(R/'CODE.SEAL.json','65d822ee3abf049fa3d633e54a17bf186df977508b1d149d166a0e3a0746248b')
 for rel,key in read(R/'CODE.SEAL.json')['files'].items():check(R/rel,key)
 sys.path.insert(0,str(R/'src'))

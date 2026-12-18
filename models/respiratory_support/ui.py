@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import streamlit as st
+from models.streamlit_compat import stretch_width
 
 from .pipeline import (
     CLASS_DISPLAY,
@@ -28,7 +29,7 @@ def render(bundle: dict) -> None:
                 [{"Field": item["label"], "Unit / values": item["help"]} for item in DAILY_INPUTS]
             ),
             hide_index=True,
-            use_container_width=True,
+            **stretch_width(),
         )
 
     # Use explicit numeric dtypes for blank cells. Otherwise an all-None/object
@@ -56,7 +57,7 @@ def render(bundle: dict) -> None:
         column_config=column_config,
         num_rows="fixed",
         hide_index=True,
-        use_container_width=True,
+        **stretch_width(),
         key="respiratory_patient_day_editor",
     )
 
@@ -100,7 +101,7 @@ def _show_prediction(days: pd.DataFrame, bundle: dict) -> None:
             "Model score": [f"{probabilities[int(i)]:.1%}" for i in order],
         }
     )
-    st.dataframe(table, hide_index=True, use_container_width=True)
+    st.dataframe(table, hide_index=True, **stretch_width())
     st.caption(preprocessing_note)
 
     st.subheader("Patient-level explanation (SHAP)")
@@ -126,7 +127,7 @@ def _show_prediction(days: pd.DataFrame, bundle: dict) -> None:
             max_display=12,
             show=False,
         )
-        st.pyplot(figure, use_container_width=True)
+        st.pyplot(figure, **stretch_width())
         plt.close(figure)
     except Exception as error:
         st.info(f"A patient-level SHAP chart could not be generated in this environment: {error}")

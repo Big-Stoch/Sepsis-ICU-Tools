@@ -7,6 +7,7 @@ import sys
 import numpy as np
 import pandas as pd
 import streamlit as st
+from models.streamlit_compat import stretch_width
 
 PACKAGE = Path(__file__).resolve().parent / "mvent_tfmoe"
 if str(PACKAGE) not in sys.path:
@@ -147,7 +148,7 @@ def render() -> None:
             {"Cohort": "eICU-CRD · external test", "Patients": 3643, "Windows": 32599, "Known outcomes": 21294, "Transitions": 3070, "AUROC": 0.836, "Average precision": 0.561, "Brier": 0.094},
         ]
     )
-    st.dataframe(metrics, hide_index=True, use_container_width=True)
+    st.dataframe(metrics, hide_index=True, **stretch_width())
     st.caption(
         "Windows repeat within patients. Unknown follow-up is excluded from known-outcome "
         "scoring. External NIV-origin AUROC was 0.645. The local project's small public Demo "
@@ -191,6 +192,6 @@ def _show_result(result: dict, threshold_key: str) -> None:
     dest = pd.DataFrame({"Destination": destination_labels})
     for label, index in zip(labels, horizons):
         dest[label] = [f"{value:.1%}" for value in conditional[index]]
-    st.dataframe(dest, hide_index=True, use_container_width=True)
+    st.dataframe(dest, hide_index=True, **stretch_width())
     st.caption("Conditional destinations are zero when no transition risk has accumulated. Joint destination probabilities sum to the cumulative transition risk.")
     st.caption(f"Checkpoint SHA-256: {result['sha256']} · Parameters: {result['parameters']:,} · Inference: CPU")

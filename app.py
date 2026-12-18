@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 
 import streamlit as st
+from models.streamlit_compat import stretch_width
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
@@ -86,7 +87,7 @@ with evidence_tab:
             {"Split": "External eICU-CRD", "Accuracy": 0.780, "Macro AUROC": 0.883, "Severity AUROC": 0.923},
         ],
         hide_index=True,
-        use_container_width=True,
+        **stretch_width(),
     )
     st.write(
         "The paper reports stronger discrimination for invasive ventilation and no support "

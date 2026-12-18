@@ -1,0 +1,6 @@
+{
+  "arm": "TEMPORAL",
+  "seq_dim": 308,
+  "static_dim": 158,
+  "horizon": 24
+}

@@ -1,0 +1,149 @@
+[
+  {
+    "name": "NIV support example",
+    "synthetic": true,
+    "current_state": "Noninvasive ventilation",
+    "input": {
+      "age": 65,
+      "previous": 1,
+      "current": 2,
+      "duration": 6,
+      "hr": 102,
+      "rr": 27,
+      "spo2": 93,
+      "fio2": 45,
+      "ph": 7.33,
+      "co2": 54
+    },
+    "horizons_hours": [
+      8,
+      16,
+      24
+    ],
+    "cumulative_first_transition_risk": [
+      0.7993502559116745,
+      0.957305027602809,
+      0.9905878298774944
+    ],
+    "conditional_destination_probabilities_24h": {
+      "No respiratory support": 0.025084463755536603,
+      "Supplemental oxygen": 0.903705633187805,
+      "Noninvasive ventilation": 0.0,
+      "Invasive ventilation": 0.07120990305665821
+    },
+    "joint_first_destination_probability_24h": {
+      "No respiratory support": 0.024848364515237666,
+      "Supplemental oxygen": 0.8951998020275747,
+      "Noninvasive ventilation": 0.0,
+      "Invasive ventilation": 0.07053966333468181
+    },
+    "thresholds": {
+      "0.01": 0.5810388969087111,
+      "0.025": 0.4935353664580044,
+      "0.05": 0.3724948340157704
+    },
+    "alerts": {
+      "0.01": true,
+      "0.025": true,
+      "0.05": true
+    }
+  },
+  {
+    "name": "Oxygen support example",
+    "synthetic": true,
+    "current_state": "Supplemental oxygen",
+    "input": {
+      "age": 58,
+      "previous": 3,
+      "current": 1,
+      "duration": 14,
+      "hr": 84,
+      "rr": 18,
+      "spo2": 97,
+      "fio2": 30,
+      "ph": 7.42,
+      "co2": 39
+    },
+    "horizons_hours": [
+      8,
+      16,
+      24
+    ],
+    "cumulative_first_transition_risk": [
+      0.12487789532706309,
+      0.22647699638559246,
+      0.3053256008395343
+    ],
+    "conditional_destination_probabilities_24h": {
+      "No respiratory support": 0.22366589583598886,
+      "Supplemental oxygen": 0.0,
+      "Noninvasive ventilation": 0.2677179257682004,
+      "Invasive ventilation": 0.5086161783958104
+    },
+    "joint_first_destination_probability_24h": {
+      "No respiratory support": 0.06829092403343599,
+      "Supplemental oxygen": 0.0,
+      "Noninvasive ventilation": 0.08174113654068964,
+      "Invasive ventilation": 0.1552935402654086
+    },
+    "thresholds": {
+      "0.01": 0.5810388969087111,
+      "0.025": 0.4935353664580044,
+      "0.05": 0.3724948340157704
+    },
+    "alerts": {
+      "0.01": false,
+      "0.025": false,
+      "0.05": false
+    }
+  },
+  {
+    "name": "Invasive ventilation example",
+    "synthetic": true,
+    "current_state": "Invasive ventilation",
+    "input": {
+      "age": 71,
+      "previous": 2,
+      "current": 3,
+      "duration": 28,
+      "hr": 96,
+      "rr": 21,
+      "spo2": 95,
+      "fio2": 50,
+      "ph": 7.36,
+      "co2": 48
+    },
+    "horizons_hours": [
+      8,
+      16,
+      24
+    ],
+    "cumulative_first_transition_risk": [
+      0.0362212478326556,
+      0.06993538964345675,
+      0.10142075759176723
+    ],
+    "conditional_destination_probabilities_24h": {
+      "No respiratory support": 0.00037130526812658896,
+      "Supplemental oxygen": 0.8664186590984733,
+      "Noninvasive ventilation": 0.13321003563340034,
+      "Invasive ventilation": 0.0
+    },
+    "joint_first_destination_probability_24h": {
+      "No respiratory support": 3.7658061591212915e-05,
+      "Supplemental oxygen": 0.08787283679741027,
+      "Noninvasive ventilation": 0.01351026273276577,
+      "Invasive ventilation": 0.0
+    },
+    "thresholds": {
+      "0.01": 0.5810388969087111,
+      "0.025": 0.4935353664580044,
+      "0.05": 0.3724948340157704
+    },
+    "alerts": {
+      "0.01": false,
+      "0.025": false,
+      "0.05": false
+    }
+  }
+]

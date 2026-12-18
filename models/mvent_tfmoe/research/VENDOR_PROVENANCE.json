@@ -1,0 +1,61 @@
+{
+  "parent_code_seal_sha256": "58204d3a47fa643ed8d9db3234f470e1f967fe8f94f9d138a8d34a86f71824ef",
+  "files": {
+    "vendor/v143_inputs.py": {
+      "source": "E:\\MVENT_revision_handoffs\\00_current_revision_project\\MVENT_revision_project_v132_20261005\\code\\v146_first_event_continuation_20261008_r2\\vendor\\v143_inputs.py",
+      "sha256": "8befd6def68de0385f36c1616b3980e484ab728efe1451f3832cea4a37ce2c0e"
+    },
+    "vendor/v143_model.py": {
+      "source": "E:\\MVENT_revision_handoffs\\00_current_revision_project\\MVENT_revision_project_v132_20261005\\code\\v146_first_event_continuation_20261008_r2\\vendor\\v143_model.py",
+      "sha256": "c32756f700618f52531b2018cdef58131b10e15d2064b3e81c3d7d4a6e906b46"
+    },
+    "vendor/v145_evaluate.py": {
+      "source": "E:\\MVENT_revision_handoffs\\00_current_revision_project\\MVENT_revision_project_v132_20261005\\code\\v146_first_event_continuation_20261008_r2\\vendor\\v145_evaluate.py",
+      "sha256": "0d2cd17db22a80cee026f6510cf3c2db68afb3b0062f2269012495e1a0e081b6"
+    },
+    "vendor/v145_inputs.py": {
+      "source": "E:\\MVENT_revision_handoffs\\00_current_revision_project\\MVENT_revision_project_v132_20261005\\code\\v146_first_event_continuation_20261008_r2\\vendor\\v145_inputs.py",
+      "sha256": "2385bd0ea11e352f707ebef5ec617a16d5e06d09928d7a12866f4cec725aca35"
+    },
+    "vendor/v145_integrity.py": {
+      "source": "E:\\MVENT_revision_handoffs\\00_current_revision_project\\MVENT_revision_project_v132_20261005\\code\\v146_first_event_continuation_20261008_r2\\vendor\\v145_integrity.py",
+      "sha256": "5ecef2972f74b582606a93826da6c9c059a30cb66d26c34a5121218de54cb0de"
+    },
+    "vendor/v145_metrics.py": {
+      "source": "E:\\MVENT_revision_handoffs\\00_current_revision_project\\MVENT_revision_project_v132_20261005\\code\\v146_first_event_continuation_20261008_r2\\vendor\\v145_metrics.py",
+      "sha256": "7a3842e7a3e23aa2d5f4bcd04cd6964b39f4b42ca5ba1388e52bc72cb033e4f8"
+    },
+    "vendor/v145_model.py": {
+      "source": "E:\\MVENT_revision_handoffs\\00_current_revision_project\\MVENT_revision_project_v132_20261005\\code\\v146_first_event_continuation_20261008_r2\\vendor\\v145_model.py",
+      "sha256": "26af59a75bf79843f064e3995b418e8f4931cdf4b30970ccc9c659301dde801b"
+    },
+    "vendor/v145_process.py": {
+      "source": "E:\\MVENT_revision_handoffs\\00_current_revision_project\\MVENT_revision_project_v132_20261005\\code\\v146_first_event_continuation_20261008_r2\\vendor\\v145_process.py",
+      "sha256": "57c95935ac10faed56854eb6c9f4e9a69e48019fd4554158f068c47607ccabb4"
+    },
+    "vendor/v145_roles.py": {
+      "source": "E:\\MVENT_revision_handoffs\\00_current_revision_project\\MVENT_revision_project_v132_20261005\\code\\v146_first_event_continuation_20261008_r2\\vendor\\v145_roles.py",
+      "sha256": "f4ef73a7555fa0002e99799a1dd27cd8cb611a65da146fa61874370cbffaac77"
+    },
+    "vendor/v145_targets.py": {
+      "source": "E:\\MVENT_revision_handoffs\\00_current_revision_project\\MVENT_revision_project_v132_20261005\\code\\v146_first_event_continuation_20261008_r2\\vendor\\v145_targets.py",
+      "sha256": "333599e360839d818e91247e3bdae7082302b2d07c2cf3a6465d3d7ac5b99eb3"
+    },
+    "vendor/v146_common.py": {
+      "source": "E:\\MVENT_revision_handoffs\\00_current_revision_project\\MVENT_revision_project_v132_20261005\\code\\v146_first_event_continuation_20261008_r2\\src\\v146_common.py",
+      "sha256": "b53c365f4ae610c08deb88dfd9a7b48ef9c16cbed7c9651d33cca878fbef66f2"
+    },
+    "vendor/v146_evaluate.py": {
+      "source": "E:\\MVENT_revision_handoffs\\00_current_revision_project\\MVENT_revision_project_v132_20261005\\code\\v146_first_event_continuation_20261008_r2\\src\\v146_evaluate.py",
+      "sha256": "1c2c8758c81e0395274c944077d1aba4b00d712c7b0f3433d52e1b42175ac805"
+    },
+    "vendor/v146_event_targets.py": {
+      "source": "E:\\MVENT_revision_handoffs\\00_current_revision_project\\MVENT_revision_project_v132_20261005\\code\\v146_first_event_continuation_20261008_r2\\src\\v146_event_targets.py",
+      "sha256": "31b85a39861c829c70ced8083873176fefa549701e102124a6407eceba8fb752"
+    },
+    "vendor/v146_policy.py": {
+      "source": "E:\\MVENT_revision_handoffs\\00_current_revision_project\\MVENT_revision_project_v132_20261005\\code\\v146_first_event_continuation_20261008_r2\\src\\v146_policy.py",
+      "sha256": "983c039eb627da2c469d9740e1446cb48e673cd38472655576fbe3257c921775"
+    }
+  }
+}

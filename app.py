@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT))
 
 from models.respiratory_support.pipeline import load_bundle  # noqa: E402
 from models.respiratory_support.ui import render as render_respiratory_support  # noqa: E402
+from models.mvent_showcase import render as render_mvent_showcase  # noqa: E402
 
 
 st.set_page_config(page_title="Sepsis ICU Research Tools", page_icon="🫁", layout="wide")
@@ -36,27 +37,71 @@ st.warning(
     "dates of birth, medical-record numbers, or other identifying information."
 )
 
-# Each model provides its own loader and renderer. Add another package and registry entry
-# here without changing the existing model's preprocessing implementation.
-MODEL_REGISTRY = {
-    "Next-day respiratory support": {
-        "load": load_bundle,
-        "render": render_respiratory_support,
-        "description": "Estimates the next-day respiratory-support category from daily ICU summaries.",
-    },
-}
+overview_tab, nextday_tab, mvent_tab, evidence_tab = st.tabs(
+    ["Overview", "Next-day model", "MVENT-TFMoE", "Evidence"]
+)
 
-selected_name = st.selectbox("Model", list(MODEL_REGISTRY))
-entry = MODEL_REGISTRY[selected_name]
-st.caption(entry["description"])
-try:
-    selected_bundle = entry["load"]()
-except FileNotFoundError:
-    st.error(
-        "The model artifact is missing. Place the trained bundle at "
-        "models/respiratory_support/model.joblib. See models/README.md."
+with overview_tab:
+    st.subheader("Two models, two prediction horizons")
+    st.write(
+        "Both projects study respiratory support in critical care. The first model predicts "
+        "the next day’s support category. MVENT-TFMoE models the timing and destination of a "
+        "first support-state change during the next 24 hours."
     )
-except Exception as error:
-    st.error(f"Could not load this model artifact: {error}")
-else:
-    entry["render"](selected_bundle)
+    left, right = st.columns(2)
+    with left:
+        st.markdown("### Next-day classifier")
+        st.write("Four categories · Daily summaries · Patient-level SHAP for an entered scenario")
+        st.caption("Interactive in this app")
+    with right:
+        st.markdown("### MVENT-TFMoE")
+        st.write("Hourly transition risk · 8/16/24-hour horizons · First destination probabilities")
+        st.caption("Interactive synthetic scenario powered by the included .pth checkpoint")
+    st.markdown(
+        "Use the tabs to try the next-day model, review MVENT-TFMoE’s design, or compare "
+        "the reported evaluation results. The MVENT output is not a finer class label from "
+        "the first model; it answers a related but different time-to-transition question."
+    )
+
+with nextday_tab:
+    st.caption("Four-class estimate for the day after the last entered day.")
+    try:
+        selected_bundle = load_bundle()
+        render_respiratory_support(selected_bundle)
+    except FileNotFoundError:
+        st.error("The next-day model artifact is missing. See models/README.md.")
+    except Exception as error:
+        st.error(f"Could not load the next-day model: {error}")
+
+with mvent_tab:
+    render_mvent_showcase()
+
+with evidence_tab:
+    st.subheader("Reported results for the next-day classifier")
+    st.caption("Reported in *From Risk to Action*; not a fresh evaluation of the manual-entry app.")
+    st.dataframe(
+        [
+            {"Split": "Internal validation", "Accuracy": 0.675, "Macro AUROC": 0.746, "Severity AUROC": 0.781},
+            {"Split": "Internal test", "Accuracy": 0.791, "Macro AUROC": 0.875, "Severity AUROC": 0.895},
+            {"Split": "External eICU-CRD", "Accuracy": 0.780, "Macro AUROC": 0.883, "Severity AUROC": 0.923},
+        ],
+        hide_index=True,
+        use_container_width=True,
+    )
+    st.write(
+        "The paper reports stronger discrimination for invasive ventilation and no support "
+        "than for noninvasive ventilation. These are study-level results; the public app’s "
+        "manual-entry pipeline has not been independently revalidated."
+    )
+    st.divider()
+    st.subheader("How to read the MVENT-TFMoE results")
+    st.write(
+        "MVENT scores a first observed support-state transition, with unknown follow-up left "
+        "unknown. Its patient-isolated MIMIC folds and external eICU results are summarized "
+        "in the MVENT-TFMoE tab. The local project also contains an in-sample fit replay and "
+        "ROC points from small public demo cohorts; those are not presented as primary "
+        "validation evidence here."
+    )
+    st.info(
+        "Both models are retrospective research prototypes. Neither is validated for clinical decisions."
+    )

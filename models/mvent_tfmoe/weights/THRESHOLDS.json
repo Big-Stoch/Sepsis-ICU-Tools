@@ -1,0 +1,24 @@
+{
+  "source": "mimic",
+  "role": "policy_cal",
+  "first_event_thresholds": {
+    "0.01": {
+      "threshold": 0.5810388969087111,
+      "cal_negative_n": 1130,
+      "cal_realized_FPR": 0.009734513274336283
+    },
+    "0.025": {
+      "threshold": 0.4935353664580044,
+      "cal_negative_n": 1130,
+      "cal_realized_FPR": 0.024778761061946902
+    },
+    "0.05": {
+      "threshold": 0.3724948340157704,
+      "cal_negative_n": 1130,
+      "cal_realized_FPR": 0.049557522123893805
+    }
+  },
+  "model_seal_sha256": "06f90923c7631ea0c1f5206f88efc05c06321964dfff6ac99972da2b56409a98",
+  "endpoint": "first departure within 24h",
+  "destination_rule": "largest integrated first-destination mass; no day-end state assertion"
+}

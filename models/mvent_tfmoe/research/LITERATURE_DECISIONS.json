@@ -1,0 +1,32 @@
+{
+  "purpose": "Primary-source methods used for V147 design, not evidence that V147 already works",
+  "sources": [
+    {
+      "title": "Dynamic-DeepHit: A Deep Learning Approach for Dynamic Survival Analysis With Competing Risks Based on Longitudinal Data",
+      "url": "https://github.com/chl8856/Dynamic-DeepHit",
+      "paper": "https://ieeexplore.ieee.org/document/8681104",
+      "adopted": "Coherent joint first-event time and type probabilities using longitudinal history.",
+      "not_adopted": "No unreviewed repository code copied; no claim that the proposed factorization is a novel invention."
+    },
+    {
+      "title": "SurvTRACE: Transformers for Survival Analysis with Competing Events",
+      "url": "https://github.com/RyanWangZf/SurvTRACE",
+      "adopted": "Considered competing-event likelihood and structured temporal representation.",
+      "not_adopted": "No new large transformer backbone or rank-loss search in this finite version."
+    },
+    {
+      "title": "Early prediction of circulatory failure in the intensive care unit using machine learning",
+      "url": "https://www.nature.com/articles/s41591-020-0789-4",
+      "code": "https://github.com/ratschlab/circEWS",
+      "adopted": "Event-based evaluation, lead time, workload, and separating repeated alerts from unique detected events.",
+      "not_adopted": "No comparison of published circulatory-failure scores with respiratory-support scores; alarm-silencing optimization deferred."
+    },
+    {
+      "title": "TRIPOD+AI statement",
+      "url": "https://www.bmj.com/content/385/bmj-2023-078378",
+      "supplement": "https://www.tripod-statement.org/wp-content/uploads/2024/04/TRIPODAI-Supplement.pdf",
+      "adopted": "Explicit intended use, outcome definition, patient-level validation, transparent task reframing, calibration and uncertainty.",
+      "not_adopted": "Does not turn a retrospective predictive association into a treatment benefit."
+    }
+  ]
+}

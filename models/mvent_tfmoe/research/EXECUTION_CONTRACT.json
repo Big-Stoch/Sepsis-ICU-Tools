@@ -1,0 +1,83 @@
+{
+  "version": "V147_FIRST_TRANSITION_WARNING_R1",
+  "status": "CODE_DESIGN_AND_CPU_QA_ONLY",
+  "primary_candidate": "TEMPORAL",
+  "arms": [
+    "DURATION",
+    "SNAPSHOT",
+    "TEMPORAL"
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    -1
+  ],
+  "seed": 14709,
+  "patient_role_seed": 13205,
+  "cal_split_seed": 14709,
+  "lookback_hours": 72,
+  "input_bin_hours": 1,
+  "issuance_stride_hours": 8,
+  "horizon_hours": 24,
+  "report_horizons": [
+    8,
+    16,
+    24
+  ],
+  "primary_endpoint": "first observed departure from current state within 24h and its first destination",
+  "max_epochs": 24,
+  "patience": 5,
+  "batch_size": 16,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "calibration_steps": 20,
+  "calibration_lr": 0.03,
+  "alarm_budgets": [
+    0.01,
+    0.025,
+    0.05
+  ],
+  "bootstrap": 2000,
+  "model_pipeline_budget": 18,
+  "stages_per_pipeline": [
+    "time",
+    "time_calibration",
+    "destination",
+    "destination_calibration"
+  ],
+  "state_encoding": [
+    "NO_SUPPORT",
+    "OXYGEN",
+    "NIV",
+    "IMV"
+  ],
+  "input_seal_sha256": "f9fefb82f909e8d616b933dc0af2a939c73ffc403eca0c15295928141142c584",
+  "path_target_seals": {
+    "mimic": "7bb9400c0eb5c017b634d6ad149bcbb48792cfc29015df0e031369a32b5b2e11",
+    "eicu": "bc58d259a4558d3dc3e132b82344606cd44ca833fe7bc1b6b71261585d20edda"
+  },
+  "stage_selection": "source stop likelihood; time by per-observed-hour binary NLL, destination by per-event NLL",
+  "calibration": "source prob_cal only, temperature plus origin shrinkage; no external fitting",
+  "threshold_selection": "separate source policy_cal negative windows; fixed global budget, exact conservative tie handling",
+  "known_duration": "observed same-state suffix lower bound, never total future duration",
+  "unknown_policy": "stop risk set at gap/end; never unknown=negative; full legacy evaluation masks retained",
+  "new_alarm_suppression": false,
+  "automatic_threshold_search": false,
+  "ranking_loss": false,
+  "patient_balancing": false,
+  "external_patient_roles": "scoring only",
+  "training_device": "remote ubantu RTX PRO6000 only",
+  "excluded_cpus": [
+    74,
+    202
+  ],
+  "runtime_image": "sha256:8229a40990ffd9ab68f0ac71141c4bceea04c5aaeb4ee428bc935f85a28bcddf",
+  "formal_training_started": false,
+  "auto_launch": false,
+  "claim_gate": "all registered arms and budgets reported; fixed TEMPORAL primary; no replacing it using external results",
+  "original_endpoint": "preserve V146 frozen day-end results as secondary; first destination is not day-end state",
+  "causal_claim": false
+}

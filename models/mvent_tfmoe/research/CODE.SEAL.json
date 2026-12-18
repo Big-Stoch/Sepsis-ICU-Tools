@@ -1,0 +1,33 @@
+{
+  "files": {
+    "DESIGN_AND_RUNBOOK_ZH.txt": "78bafd6db6d771f179283b254860d107f684f096fc01b03dfcfe400350dfc5ae",
+    "EXECUTION_CONTRACT.json": "3c1cbd62c83fa23e302b7f15dcbe2cad55806f6aca11127ae7049cc672d5f652",
+    "LITERATURE_DECISIONS.json": "44a28ff497261f11468e4750793d90a9a58433d72bb6aa61aaf82e278c80d982",
+    "MANUSCRIPT_REVISION_MAP_ZH.txt": "63ab793bdd436811bb97cef29385cdffa442ed417239ea2e9a5287e3d55948dd",
+    "src/v147_evaluate.py": "e5ecfe6b138d63917e83f9270f01f56b14aea8bb6c20476f1c3de9f4cbba995f",
+    "src/v147_model.py": "ae56bb92fa937f8c6728cfef7bdd5783aa1a2652a97ead24cea6502f9e606c11",
+    "src/v147_objectives.py": "563fdfc09176a218270d86a90a185cb91c9479d8264351a6afd4790528081a9a",
+    "src/v147_predict.py": "a37bd0954326bcbc3140e640e9bc0608004ebc5cdf1adeea8036b1913a010017",
+    "src/v147_roles.py": "288ae91f15fa577493ccea17f9f936f33b4e39c7475b8b18fefefabf81a05ee2",
+    "src/v147_train.py": "b8412814cb794864aa2a619612b1281d6ceb7900cc40e62ef371d298fb479ab7",
+    "tests/real_data_preflight.py": "4dadcc91c0698695fd8c900c22120c9c22f3a29ef4c67b0ed376a88be97af8c9",
+    "tests/test_v147.py": "ceb88ef88d4de3281ff8d08e21f5b4a55634f61d15bc1278c7f4e5a9938e440f",
+    "vendor/v143_inputs.py": "8befd6def68de0385f36c1616b3980e484ab728efe1451f3832cea4a37ce2c0e",
+    "vendor/v143_model.py": "c32756f700618f52531b2018cdef58131b10e15d2064b3e81c3d7d4a6e906b46",
+    "vendor/v145_evaluate.py": "0d2cd17db22a80cee026f6510cf3c2db68afb3b0062f2269012495e1a0e081b6",
+    "vendor/v145_inputs.py": "2385bd0ea11e352f707ebef5ec617a16d5e06d09928d7a12866f4cec725aca35",
+    "vendor/v145_integrity.py": "5ecef2972f74b582606a93826da6c9c059a30cb66d26c34a5121218de54cb0de",
+    "vendor/v145_metrics.py": "7a3842e7a3e23aa2d5f4bcd04cd6964b39f4b42ca5ba1388e52bc72cb033e4f8",
+    "vendor/v145_model.py": "26af59a75bf79843f064e3995b418e8f4931cdf4b30970ccc9c659301dde801b",
+    "vendor/v145_process.py": "57c95935ac10faed56854eb6c9f4e9a69e48019fd4554158f068c47607ccabb4",
+    "vendor/v145_roles.py": "f4ef73a7555fa0002e99799a1dd27cd8cb611a65da146fa61874370cbffaac77",
+    "vendor/v145_targets.py": "333599e360839d818e91247e3bdae7082302b2d07c2cf3a6465d3d7ac5b99eb3",
+    "vendor/v146_common.py": "b53c365f4ae610c08deb88dfd9a7b48ef9c16cbed7c9651d33cca878fbef66f2",
+    "vendor/v146_evaluate.py": "1c2c8758c81e0395274c944077d1aba4b00d712c7b0f3433d52e1b42175ac805",
+    "vendor/v146_event_targets.py": "31b85a39861c829c70ced8083873176fefa549701e102124a6407eceba8fb752",
+    "vendor/v146_policy.py": "983c039eb627da2c469d9740e1446cb48e673cd38472655576fbe3257c921775",
+    "VENDOR_PROVENANCE.json": "032a51bf39173f62813c38a101323d82c7e558040feb0984c68ee6381f676d3f"
+  },
+  "version": "V147_R1",
+  "status": "CODE_QA_COMPLETE_NOT_TRAINED"
+}

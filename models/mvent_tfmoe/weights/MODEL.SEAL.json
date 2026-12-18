@@ -1,0 +1,15 @@
+{
+  "files": {
+    "CONTEXT.json": "ffb39b73675bfd9725065d8a54e8ac6e4e824bdb3778f98caf6fff26de1cc142",
+    "MODEL_CONFIG.json": "068ecbc5aafdf03a783492dc7937a54e925f937f3a967821dd1ec47e1fed3beb",
+    "STATS.json": "726d4bf5f422ecafe39d3f013cb33b5f9e7885a9df661c0e286ffec90985736d",
+    "model.pt": "06a24dbaec29e5ae0b36eed2a6ef039d33daa79775c6dc6bd252750698fb98e0"
+  },
+  "fold": -1,
+  "arm": "TEMPORAL",
+  "database": "mimic",
+  "code_seal_sha256": "65d822ee3abf049fa3d633e54a17bf186df977508b1d149d166a0e3a0746248b",
+  "contract_sha256": "3c1cbd62c83fa23e302b7f15dcbe2cad55806f6aca11127ae7049cc672d5f652",
+  "input_seal_sha256": "f9fefb82f909e8d616b933dc0af2a939c73ffc403eca0c15295928141142c584",
+  "held_row_ids": []
+}

@@ -24,3 +24,11 @@ streamlit run app.py
 The form accepts daily summary values for each ICU day, and predicts the category for the day after the last entered day. The SHAP waterfall explains the predicted category's model output for that input; it is an association-based model explanation, not a causal or clinical explanation.
 
 The paper reports that its original XGBoost model was developed using MIMIC-IV and evaluated on an independent eICU-CRD cohort. It reports weaker detection for noninvasive ventilation than for invasive ventilation and no-support states. Those results describe the paper's evaluation pipeline; this app's manual-entry preprocessing should be independently checked against the original inference pipeline before using the published metrics as app performance.
+
+## MVENT-TFMoE
+
+- `mvent_tfmoe/weights/MVENT_TFMoE.pth` is the actual V147 TEMPORAL state dictionary. The matching model configuration, statistics, thresholds, seal files, and sealed research source are included so `inference.py` can verify and load it.
+- `mvent_showcase.py` exposes a compact scenario form and sends the generated input through the checkpoint on CPU. The form constructs a **synthetic 72-hour history** from ten scenario values; it does not accept raw patient records or reproduce full MIMIC/eICU preprocessing.
+- The model input contract is 72 × 308 temporal features, 158 static features, 3 dwell features, 64 × 24 support-event tokens, and 8 × 35 treatment-change tokens, with masks. The project provides a batch interface for already-prepared tensors; this portfolio app intentionally uses the local synthetic scenario adapter for reviewer interaction.
+- The local MVENT website also runs batch curves on small PhysioNet Demo cohorts. Those exploratory window-level curves are omitted from the reviewer-facing app. The app summarizes the project's patient-isolated MIMIC folds and external eICU replay separately and labels them as reported evaluation.
+- MVENT reports a first observed device-derived support-state change, not necessarily escalation, a new intubation, or treatment benefit. The scenario's outputs are not clinical predictions.

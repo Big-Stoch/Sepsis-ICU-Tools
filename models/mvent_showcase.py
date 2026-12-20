@@ -122,20 +122,6 @@ def render() -> None:
     if result:
         _show_result(result, threshold_key)
 
-    st.markdown("#### Reported evaluation")
-    st.caption("Project-reported cohort results; these are separate from the synthetic scenario above.")
-    metrics = pd.DataFrame(
-        [
-            {"Cohort": "MIMIC-IV · patient-isolated 5-fold", "Patients": 2920, "Windows": 38053, "Known outcomes": 29832, "Transitions": 3742, "AUROC": 0.891, "Average precision": 0.584, "Brier": 0.074},
-            {"Cohort": "eICU-CRD · external test", "Patients": 3643, "Windows": 32599, "Known outcomes": 21294, "Transitions": 3070, "AUROC": 0.836, "Average precision": 0.561, "Brier": 0.094},
-        ]
-    )
-    st.dataframe(metrics, hide_index=True, **stretch_width())
-    st.caption(
-        "Windows repeat within patients; unknown follow-up is excluded. External NIV-origin AUROC was 0.645."
-    )
-
-
 def _show_result(result: dict, threshold_key: str) -> None:
     risk = np.asarray(result["hourly_risk"], dtype=float)
     joint = np.asarray(result["hourly_joint"], dtype=float)

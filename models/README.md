@@ -1,6 +1,6 @@
-# Model registry
+# Model packages
 
-Each model has its own folder with an inference pipeline and a serialized artifact. The Streamlit model selector is defined in the `MODEL_REGISTRY` near the top of `app.py`; add future models there with a loader, description, and an input/output section.
+Each model keeps its inference code and artifacts in its own folder. `app.py` connects the model pages to the Streamlit tabs; add future models with a page renderer and a matching tab.
 
 ## Next-day respiratory support
 

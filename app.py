@@ -31,13 +31,13 @@ st.markdown(
     '<div class="muted">Research models for studying changing critical-care needs.</div></div>',
     unsafe_allow_html=True,
 )
-st.warning(
-    "**Note!** These models are research prototypes only. They are not medical devices and "
-    "must not be used for diagnosis, treatment, triage, or other patient-care decisions. "
-    "They have not been prospectively validated. Always follow qualified clinicians’ guidance. "
-    "This app does not save inputs to a database or file, but processes them during your active "
-    "session. Do not enter sensitive identifying information."
-)
+# st.warning(
+#     "**Note!** These models are research prototypes only. They are not medical devices and "
+#     "must not be used for diagnosis, treatment, triage, or other patient-care decisions. "
+#     "They have not been prospectively validated. Always follow qualified clinicians’ guidance. "
+#     "This app does not save inputs to a database or file, but processes them during your active "
+#     "session. Do not enter sensitive identifying information."
+# )
 
 nextday_tab, mvent_tab, evidence_tab = st.tabs(
     ["Next-day XGBoost", "MVENT-TFMoE", "Research results"]

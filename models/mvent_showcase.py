@@ -1,6 +1,5 @@
 """Interactive, clearly labeled synthetic scenario interface for MVENT-TFMoE."""
 
-from functools import lru_cache
 from pathlib import Path
 import sys
 
@@ -48,38 +47,21 @@ def _apply_preset() -> None:
 def render() -> None:
     st.subheader("MVENT-TFMoE · 24-hour transition model")
     st.write(
-        "This model estimates the chance of a first observed change from the current "
-        "respiratory-support state during the next 24 hours, when it may occur, and the "
-        "possible destination states. It complements the next-day classifier, which predicts "
-        "a four-class support category for the following day."
+        "Estimates whether the current respiratory-support state will first change within "
+        "24 hours, when the change may occur, and its possible destination."
     )
     st.info(
-        "This interactive form runs the original MVENT-TFMoE .pth weights. It builds a "
-        "synthetic 72-hour history from the values below; it is a model demonstration, not "
-        "inference from an uploaded or real patient history."
+        "Runs the included .pth checkpoint on a synthetic 72-hour history built from these "
+        "values. It does not analyze a real patient history."
     )
 
     with st.expander("Model design", expanded=False):
         st.markdown(
-            "The network encodes a 72-hour sequence with a GRU and a two-layer Transformer. "
-            "The 308 sequence channels combine numeric measurements, freshness/missingness "
-            "signals, treatment activity, respiratory-support evidence, relative time, and "
-            "support-state indicators. Separate attention layers read up to 64 support-event "
-            "tokens and 8 treatment-change tokens. A four-expert mixture uses a learned gate "
-            "to combine context representations."
+            "A GRU and Transformer encode the sequence; a four-expert mixture feeds separate "
+            "heads for first-transition timing and destination. Hourly outputs are combined "
+            "into cumulative 8-, 16-, and 24-hour risks."
         )
-        st.markdown(
-            "A time head estimates the hazard of a first observed departure from the current "
-            "state at each hour. A destination head estimates the competing state conditional "
-            "on a departure, while excluding the starting state. Combining the hourly hazards "
-            "and destination probabilities gives cumulative 8-, 16-, and 24-hour transition "
-            "risk and destination probabilities. The checkpoint has 634,970 parameters."
-        )
-        st.caption(
-            "The first model predicts a next-day support category from daily summaries. "
-            "MVENT-TFMoE models time to a first observed state change from hourly history. "
-            "A change is not necessarily escalation, intubation, or treatment benefit."
-        )
+    st.caption("Support states are device-derived proxies; a change is not necessarily escalation or intubation.")
 
     presets = st.selectbox(
         "Scenario starting point",
@@ -141,7 +123,7 @@ def render() -> None:
         _show_result(result, threshold_key)
 
     st.markdown("#### Reported evaluation")
-    st.caption("Project V147 CPU cohort replay; these are project-reported results, not results from the synthetic scenario above.")
+    st.caption("Project-reported cohort results; these are separate from the synthetic scenario above.")
     metrics = pd.DataFrame(
         [
             {"Cohort": "MIMIC-IV · patient-isolated 5-fold", "Patients": 2920, "Windows": 38053, "Known outcomes": 29832, "Transitions": 3742, "AUROC": 0.891, "Average precision": 0.584, "Brier": 0.074},
@@ -150,23 +132,8 @@ def render() -> None:
     )
     st.dataframe(metrics, hide_index=True, **stretch_width())
     st.caption(
-        "Windows repeat within patients. Unknown follow-up is excluded from known-outcome "
-        "scoring. External NIV-origin AUROC was 0.645. The local project's small public Demo "
-        "cohorts are not presented as primary validation."
+        "Windows repeat within patients; unknown follow-up is excluded. External NIV-origin AUROC was 0.645."
     )
-
-    with st.expander("Limits and interpretation"):
-        st.write(
-            "MVENT uses a device-derived proxy for respiratory-support state. A transition "
-            "does not prove a new intubation or treatment effect. The synthetic form builds "
-            "a modeled history from a few values and must not be read as a patient-specific "
-            "estimate based on measured longitudinal records. The retrospective cohort results "
-            "do not establish clinical utility or prospective performance."
-        )
-        st.write(
-            "The model does not provide patient-level SHAP explanations. It returns hourly "
-            "transition risk and competing destination probabilities."
-        )
 
 
 def _show_result(result: dict, threshold_key: str) -> None:
@@ -193,5 +160,4 @@ def _show_result(result: dict, threshold_key: str) -> None:
     for label, index in zip(labels, horizons):
         dest[label] = [f"{value:.1%}" for value in conditional[index]]
     st.dataframe(dest, hide_index=True, **stretch_width())
-    st.caption("Conditional destinations are zero when no transition risk has accumulated. Joint destination probabilities sum to the cumulative transition risk.")
-    st.caption(f"Checkpoint SHA-256: {result['sha256']} · Parameters: {result['parameters']:,} · Inference: CPU")
+    st.caption("Destination probabilities are conditional on a transition having occurred.")

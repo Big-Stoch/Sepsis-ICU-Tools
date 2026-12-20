@@ -38,34 +38,11 @@ st.warning(
     "dates of birth, medical-record numbers, or other identifying information."
 )
 
-overview_tab, nextday_tab, mvent_tab, evidence_tab = st.tabs(
-    ["Overview", "Next-day model", "MVENT-TFMoE", "Evidence"]
+nextday_tab, mvent_tab, evidence_tab = st.tabs(
+    ["Next-day model", "MVENT-TFMoE", "Reported results"]
 )
 
-with overview_tab:
-    st.subheader("Two models, two prediction horizons")
-    st.write(
-        "Both projects study respiratory support in critical care. The first model predicts "
-        "the next day’s support category. MVENT-TFMoE models the timing and destination of a "
-        "first support-state change during the next 24 hours."
-    )
-    left, right = st.columns(2)
-    with left:
-        st.markdown("### Next-day classifier")
-        st.write("Four categories · Daily summaries · Patient-level SHAP for an entered scenario")
-        st.caption("Interactive in this app")
-    with right:
-        st.markdown("### MVENT-TFMoE")
-        st.write("Hourly transition risk · 8/16/24-hour horizons · First destination probabilities")
-        st.caption("Interactive synthetic scenario powered by the included .pth checkpoint")
-    st.markdown(
-        "Use the tabs to try the next-day model, review MVENT-TFMoE’s design, or compare "
-        "the reported evaluation results. The MVENT output is not a finer class label from "
-        "the first model; it answers a related but different time-to-transition question."
-    )
-
 with nextday_tab:
-    st.caption("Four-class estimate for the day after the last entered day.")
     try:
         selected_bundle = load_bundle()
         render_respiratory_support(selected_bundle)
@@ -78,7 +55,7 @@ with mvent_tab:
     render_mvent_showcase()
 
 with evidence_tab:
-    st.subheader("Reported results for the next-day classifier")
+    st.subheader("Next-day classifier")
     st.caption("Reported in *From Risk to Action*; not a fresh evaluation of the manual-entry app.")
     st.dataframe(
         [
@@ -90,19 +67,13 @@ with evidence_tab:
         **stretch_width(),
     )
     st.write(
-        "The paper reports stronger discrimination for invasive ventilation and no support "
-        "than for noninvasive ventilation. These are study-level results; the public app’s "
-        "manual-entry pipeline has not been independently revalidated."
+        "Discrimination was strongest for invasive ventilation and no support, and lower for "
+        "noninvasive ventilation. The study metrics do not evaluate this app’s manual-entry pipeline."
     )
-    st.divider()
-    st.subheader("How to read the MVENT-TFMoE results")
-    st.write(
-        "MVENT scores a first observed support-state transition, with unknown follow-up left "
-        "unknown. Its patient-isolated MIMIC folds and external eICU results are summarized "
-        "in the MVENT-TFMoE tab. The local project also contains an in-sample fit replay and "
-        "ROC points from small public demo cohorts; those are not presented as primary "
-        "validation evidence here."
-    )
-    st.info(
-        "Both models are retrospective research prototypes. Neither is validated for clinical decisions."
-    )
+    with st.expander("Definitions"):
+        st.write(
+            "Sepsis is life-threatening organ dysfunction caused by a dysregulated response "
+            "to infection. The respiratory-support classes are no recorded support, oxygen, "
+            "noninvasive ventilation, and invasive ventilation. No recorded support does not "
+            "mean that a patient is well or does not need care."
+        )

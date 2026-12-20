@@ -51,17 +51,23 @@ def render() -> None:
         "24 hours, when the change may occur, and its possible destination."
     )
     st.info(
-        "Runs the included .pth checkpoint on a synthetic 72-hour history built from these "
-        "values. It does not analyze a real patient history."
+        "After you enter the starting values and click the button, the app builds a synthetic "
+        "72-hour history for testing, then runs the included .pth checkpoint. It does not "
+        "analyze real patient histories."
     )
 
     with st.expander("Model design", expanded=False):
         st.markdown(
-            "A GRU and Transformer encode the sequence; a four-expert mixture feeds separate "
-            "heads for first-transition timing and destination. Hourly outputs are combined "
-            "into cumulative 8-, 16-, and 24-hour risks."
+            "A GRU and two-layer Transformer process the 72-hour sequence. A learned gate "
+            "combines four expert networks, while separate heads estimate when the first "
+            "observed support-state change may occur and its destination. The hourly estimates "
+            "are combined into cumulative risks by 8, 16, and 24 hours."
         )
-    st.caption("Support states are device-derived proxies; a change is not necessarily escalation or intubation.")
+    st.caption(
+        "Support categories are inferred from recorded device and treatment data, so they are "
+        "proxies for the care delivered. A change is a shift in the recorded support category; "
+        "by itself, it does not show that the patient worsened or was newly intubated."
+    )
 
     presets = st.selectbox(
         "Scenario starting point",

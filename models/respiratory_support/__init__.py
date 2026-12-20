@@ -1,1 +1,1 @@
-"""Next-day respiratory-support model and its preprocessing pipeline."""
+"""Next-day XGBoost respiratory-support model and its preprocessing pipeline."""

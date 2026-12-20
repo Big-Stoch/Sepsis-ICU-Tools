@@ -1,4 +1,4 @@
-# Held-out test examples
+# Held-out next-day XGBoost examples
 
 These de-identified examples contain only the model form inputs, in app order. Each sequence comes from a stay in the held-out test split; the stated class is the actual held-out label for the day after the final input row. Duplicate same-day raw records were collapsed to medians. Blank cells are intentionally left empty.
 

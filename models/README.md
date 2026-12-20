@@ -2,7 +2,7 @@
 
 Each model keeps its inference code and artifacts in its own folder. `app.py` connects the model pages to the Streamlit tabs; add future models with a page renderer and a matching tab.
 
-## Next-day respiratory support
+## Next-day XGBoost respiratory support
 
 - `respiratory_support/model.joblib` is the original runnable XGBoost joblib bundle.
 - `respiratory_support/inference_scaling.json` stores the selected feature scaling and training medians needed by the app.

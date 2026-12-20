@@ -1,4 +1,4 @@
-"""Feature construction and loading for next-day respiratory-support prediction."""
+"""Feature construction and loading for next-day XGBoost respiratory-support prediction."""
 
 from __future__ import annotations
 

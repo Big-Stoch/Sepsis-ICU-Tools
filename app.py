@@ -32,14 +32,15 @@ st.markdown(
     unsafe_allow_html=True,
 )
 st.warning(
-    "Research prototype only. This model is not a medical device and is not for diagnosis, "
-    "triage, treatment choices, or real-time patient care. It has not been prospectively "
-    "validated. Never use its output in place of a qualified clinician. Do not enter names, "
-    "dates of birth, medical-record numbers, or other identifying information."
+    "**Note!** These models are research prototypes only. They are not medical devices and "
+    "must not be used for diagnosis, treatment, triage, or other patient-care decisions. "
+    "They have not been prospectively validated. Always follow qualified clinicians’ guidance. "
+    "This app does not save inputs to a database or file, but processes them during your active "
+    "session. Do not enter sensitive identifying information."
 )
 
 nextday_tab, mvent_tab, evidence_tab = st.tabs(
-    ["Next-day model", "MVENT-TFMoE", "Reported results"]
+    ["Next-day XGBoost", "MVENT-TFMoE", "Research results"]
 )
 
 with nextday_tab:
@@ -47,16 +48,16 @@ with nextday_tab:
         selected_bundle = load_bundle()
         render_respiratory_support(selected_bundle)
     except FileNotFoundError:
-        st.error("The next-day model artifact is missing. See models/README.md.")
+        st.error("The next-day XGBoost artifact is missing. See models/README.md.")
     except Exception as error:
-        st.error(f"Could not load the next-day model: {error}")
+        st.error(f"Could not load the next-day XGBoost model: {error}")
 
 with mvent_tab:
     render_mvent_showcase()
 
 with evidence_tab:
-    st.subheader("Next-day classifier")
-    st.caption("Reported in *From Risk to Action*; not a fresh evaluation of the manual-entry app.")
+    st.subheader("Next-day XGBoost classifier")
+    st.caption("These come from our research in *From Risk to Action*.")
     st.dataframe(
         [
             {"Split": "Internal validation", "Accuracy": 0.675, "Macro AUROC": 0.746, "Severity AUROC": 0.781},
@@ -68,14 +69,14 @@ with evidence_tab:
     )
     st.write(
         "Discrimination was strongest for invasive ventilation and no support, and lower for "
-        "noninvasive ventilation. The study metrics do not evaluate this app’s manual-entry pipeline."
+        "noninvasive ventilation. Note that this evaluation is based on real anonymized patient data, unlike this app's manual entries."
     )
     st.divider()
     st.subheader("MVENT-TFMoE")
     st.markdown("#### Reported evaluation")
     st.caption(
-        "Project V147 CPU cohort replay; these are project-reported results, separate from "
-        "the synthetic scenario shown in the MVENT-TFMoE tab."
+        "Here are the project V147 CPU cohort replay. These are research results from real patient data, separate from "
+        "synthetic scenarios in the MVENT-TFMoE tab."
     )
     st.dataframe(
         [
@@ -104,7 +105,7 @@ with evidence_tab:
         **stretch_width(),
     )
     st.caption(
-        "Windows repeat within patients; unknown follow-up is excluded. External NIV-origin AUROC was 0.645."
+        "Windows repeat within patients, and unknown follow-up is excluded. External NIV-origin AUROC was 0.645."
     )
     with st.expander("Definitions"):
         st.write(
